@@ -1,0 +1,35 @@
+plugins {
+    id 'org.jetbrains.kotlin.jvm' version '2.2.20'
+    id 'application'
+}
+
+group = 'org.example'
+version = '1.0.0'
+
+dependencies {
+    implementation 'net.dv8tion:JDA:5.6.1'
+    implementation 'io.github.cdimascio:dotenv-kotlin:6.5.1'
+    implementation 'org.mongodb:mongodb-driver-sync:5.8.0'
+    implementation 'org.slf4j:slf4j-simple:2.0.17'
+
+    testImplementation 'org.jetbrains.kotlin:kotlin-test'
+}
+
+application {
+    mainClass = 'org.example.MainKt'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
