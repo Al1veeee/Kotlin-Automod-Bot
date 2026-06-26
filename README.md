@@ -1,4 +1,4 @@
-# ModeratorBot
+# Kotlin Moderator Bot
 
 Discord-бот для модерации, написанный на **Kotlin** с использованием **JDA**, **MongoDB** и **Gradle**.
 
