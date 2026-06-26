@@ -1,32 +1,39 @@
 # ModeratorBot
 
-Kotlin Discord moderation bot built on JDA, MongoDB, and Gradle.
+Discord-бот для модерации, написанный на **Kotlin** с использованием **JDA**, **MongoDB** и **Gradle**.
 
-## Architecture
+## Архитектура
 
-The project follows a Clean Architecture-style package layout:
+Проект организован по принципам **Clean Architecture**.
 
-| Package | Responsibility |
-|---------|----------------|
-| `org.example.domain` | Core models and repository interfaces |
-| `org.example.application` | Framework-independent services and helpers |
-| `org.example.infrastructure` | External adapters, currently MongoDB |
-| `org.example.presentation.discord` | JDA bot, listeners, slash commands |
-| `org.example.config` | Environment and resource configuration |
+| Пакет                              | Назначение                                                                            |
+| ---------------------------------- | ------------------------------------------------------------------------------------- |
+| `org.example.domain`               | Основные модели предметной области и интерфейсы репозиториев                          |
+| `org.example.application`          | Независимая от фреймворков бизнес-логика, сервисы и вспомогательные классы            |
+| `org.example.infrastructure`       | Адаптеры для внешних систем (на данный момент — MongoDB)                              |
+| `org.example.presentation.discord` | Discord-бот на JDA: обработчики событий, slash-команды и взаимодействие с Discord API |
+| `org.example.config`               | Конфигурация приложения, загрузка переменных окружения и ресурсов                     |
 
-## Adding Commands
+## Добавление новой команды
 
-1. Add a class implementing `DiscordCommand` under `presentation/discord/commands/<category>`.
-2. Register it in `CommandRegistry.default()`.
-3. Keep Discord API code inside presentation classes.
-4. Put reusable business logic into `application` and data contracts into `domain`.
+1. Создайте класс, реализующий интерфейс `DiscordCommand`, в каталоге:
 
-## Run
+   ```
+   presentation/discord/commands/<категория>
+   ```
+2. Зарегистрируйте новую команду в `CommandRegistry.default()`.
+3. Весь код, связанный с Discord API (JDA), должен находиться только в слое `presentation`.
+4. Повторно используемую бизнес-логику размещайте в пакете `application`, а модели и контракты — в пакете `domain`.
 
-Create `.env` from `.env.example`, then run:
+## Запуск проекта
+
+1. Создайте файл `.env` на основе `.env.example`.
+2. Запустите приложение командой:
 
 ```powershell
 .\gradlew.bat run
 ```
 
-`MONGO_URI` must be a normal MongoDB driver connection string, not an Atlas SQL endpoint.
+### Важно
+
+Переменная окружения `MONGO_URI` должна содержать **обычную строку подключения MongoDB Driver**, а **не SQL Endpoint MongoDB Atlas**.
